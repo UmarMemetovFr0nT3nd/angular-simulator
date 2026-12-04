@@ -105,18 +105,19 @@
     </div>
     </div>
   </section>
+
   <section class="hike-info">
 
     <div class="container hike-info__container">
       <div class="hike-info__container-images">
-        <img src="/images/mountain.jpg" alt="Горный пейзаж"/>
-        <img src="/images/lodge.jpg" alt="Уютная хижина" class="lodge-image"/>
+        <img src="/images/hike-info-images/mountain.jpg" alt="Горный пейзаж"/>
+        <img src="/images/hike-info-images/lodge.jpg" alt="Уютная хижина" class="lodge-image"/>
       </div>
       <div class="hike-info__container-content">
         <span class="regular fs-24 hike-supertitle">о нашем походе</span>
         <h2 class="extra-bold hike-title fs-32 pcolor">Исследуйте все горные массивы мира вместе с нами</h2>
         <p class="regular fs-18 hike-history pcolor">Его корни уходят в один фрагмент классической латыни 45 года н.э., то есть более двух тысячелетий назад. Ричард МакКлинток, профессор латыни из колледжа Hampden-Sydney, штат Вирджиния, взял одно из самых странных слов в Lorem Ipsum, "consectetur"и занялся его поисками в классической латинской литературе.</p>
-        <button>Программа тура</button>
+        <button (click)="messageService.addMessage('Программа недоступна', MessageTypes.WARN)">Программа тура</button>
       </div>
     </div>
 
@@ -128,7 +129,7 @@
       <div class="offers__container-content">
         <div class="offers__title">
           <span class="fs-24 regular offers__title-subtitle">наше предложение</span>
-          <h2 class="fs-32 extra-bold pcolor">Лучшие программы для тебя</h2>
+          <h2 class="fs-32 extra-bold pcolor lh-120">Лучшие программы для тебя</h2>
         </div>
         <p class="pcolor regular fs-18 offers__description">Его корни уходят в один фрагмент классической латыни 45 года н.э., то есть более двух тысячелетий назад. Ричард МакКлинток, профессор латыни из колледжа.</p>
         <div class="offers-list">
@@ -136,21 +137,100 @@
             <div class="offer">
               <img src="{{ offer.icon }}" alt="{{ offer.title }}" width="50px" height="50px"/>
               <div class="offer__content-container">
-                <h3 class="bold fs-18 pcolor offer__title">{{ offer.title }}</h3>
+                <h3 class="bold fs-18 pcolor offer__title lh-20px">{{ offer.title }}</h3>
                 <p class="regular fs-14 pcolor offer__description">{{ offer.description }}</p>
               </div>
             </div>
           }
         </div>
-        <button class="price-button">Стоимость программ</button>
+        <button class="price-button" (click)="messageService.addMessage('Стоимость отправлена на почту', MessageTypes.INFO)">Стоимость программ</button>
       </div>
       <div class="offers__container-images">
-        <img src="/images/small-cup.jpg" alt="Чай у озера" class="small-cup-image"/>
-        <img src="/images/canyon.jpg" alt="Каньон" class="canyon-image"/>
-        <img src="/images/snowmobile.jpg" alt="Снегоход в горах" class="snowmobile-image"/>
-        <img src="/images/stream.jpg" alt="Ручей в горах" class="stream-image"/>
+        <img src="/images/offers-images/small-cup.jpg" alt="Чай у озера" class="small-cup-image"/>
+        <img src="/images/offers-images/canyon.jpg" alt="Каньон" class="canyon-image"/>
+        <img src="/images/offers-images/snowmobile.jpg" alt="Снегоход в горах" class="snowmobile-image"/>
+        <img src="/images/offers-images/stream.jpg" alt="Ручей в горах" class="stream-image"/>
       </div>
     </div>
 
   </section>
+
+  <section class="destinations">
+
+    <div class="container destinations__container">
+      <div class="destinations__container-title">
+        <span class="fs-24 regular lh-20px super-title">по версии отдыхающих</span>
+        <h2 class="fs-32 extra-bold ls-120 subtitle">Популярные направления</h2>
+      </div>
+      <div class="destinations-list">
+        @for (destination of destinations; track destination.id) {
+          <div class="destination"
+          [style.background-image]="'url(' + destination.background + ')'"
+          >
+            <div class="destination__rating">
+              <img src="/images/destinations-images/rating-star.svg" alt="rating-star"/>
+              <span class="bold fs-14 lh-18px pcolor">{{ destination.rating }}</span>
+            </div>
+            <div class="destination__info">
+              <div class="destination__info-name">
+                <h3 class="bold fs-24 lh-120">{{ destination.name }}</h3>
+                <span class="regular fs-14 lh-18px">{{ destination.type }}</span>
+              </div>
+              <span class="destination__info-price bold">{{ destination.price }}</span>
+            </div>
+          </div>
+        }
+      </div>
+      <button (click)="messageService.addMessage('Направления получены', MessageTypes.SUCCESS)">Рейтинг направлений</button>
+
+    </div>
+
+
+  </section>
+
+  <section class="journeys">
+
+    <div class="container journeys__container">
+      <div class="journeys__container-title">
+        <span class="fs-24 regular lh-20px super-title">делимся впечатлениями</span>
+        <h2 class="fs-32 extra-bold ls-120 subtitle">Блог о путешествиях</h2>
+      </div>
+      <div class="journeys-list">
+        @for (journey of journeys; track journey.id) {
+          <div class="journey">
+            <img src="{{ journey.image }}" alt="{{ journey.title }}"/>
+            <div class="journey__info">
+              <h3 class="journey__info-title bold fs-24">{{ journey.title }}</h3>
+              <p class="journey__info-description regular fs-14 lh-20px">{{ journey.description }}</p>
+              <div class="journey__info-link">
+                <span class="bold fs-14 lh-20px">{{ journey.date }}</span>
+                <a class="bold fs-14 lh-20px pcolor">читать статью</a>
+              </div>
+            </div>
+          </div>
+        }
+      </div>
+      <button (click)="messageService.addMessage('Материалы не доступны', MessageTypes.ERROR)">Другие материалы</button>
+    </div>
+
+  </section>
+
+  <ng-template #messageTpl let-msg>
+    <div class="message">
+      <img src="/images/message.svg" alt="message-icon">
+      <div class="message__content">
+        <h3 class="bold fs-16 lh-20px">{{ msg.type }}</h3>
+        <span class="regular fs-14 lh-20px">{{ msg.text }}</span>
+      </div>
+      <img class="message__close" src="/images/close-icon.svg" alt="close-icon" (click)="messageService.closeMessage(msg.id)">
+    </div>
+  </ng-template>
+
+  @if (messages.length > 0) {
+    <div class="messages-container">
+      @for (message of messages; track message.id) {
+        <ng-container [ngTemplateOutlet]="messageTpl" [ngTemplateOutletContext]="{ $implicit: message }"></ng-container>
+      }
+    </div>
+  }
 }
