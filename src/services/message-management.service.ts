@@ -8,8 +8,12 @@ import { MessageTypes } from '../enums/Message-type';
 export class MessageManagementService {
   
 
-  messages: IMessage[] = [];
+  private _messages: IMessage[] = [];
   private nextId = 1;
+
+  get messages(): IMessage[] {
+    return this._messages;
+  }
 
   addMessage(text: string, type: MessageTypes): void {
     const newMessage: IMessage = {
@@ -18,7 +22,7 @@ export class MessageManagementService {
       type,
     };
 
-    this.messages = [newMessage, ...this.messages];
+    this._messages = [newMessage, ...this._messages];
 
     setTimeout(() => {
       this.closeMessage(newMessage.id);
@@ -27,6 +31,6 @@ export class MessageManagementService {
 
 
   closeMessage(id: number): void {
-    this.messages = this.messages.filter(message => message.id !== id);
+    this._messages = this._messages.filter(message => message.id !== id);
   }
 }

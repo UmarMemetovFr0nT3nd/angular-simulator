@@ -143,15 +143,15 @@ export class AppComponent {
 
   private showLastEntry(): void {
     const lastEntry = new Date().toDateString();
-    localStorage.setItem('lastEntry', lastEntry);
+    this.localStorageService.setItem('lastEntry', lastEntry);
  }
 
   private showQuanityOfEntries(): void {
-    let currentCount = Number(localStorage.getItem('qunityEntries')) || 0;
+    let currentCount = Number(this.localStorageService.getItem('qunityEntries')) || 0;
 
     currentCount++;
 
-    localStorage.setItem('qunityEntries', String(currentCount));
+    this.localStorageService.setItem('qunityEntries', String(currentCount));
  }
 
   toggleBlock(): void {
