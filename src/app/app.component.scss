@@ -345,10 +345,10 @@
 }
 
 .hike-info {
-  height: 726px;
   display: flex;
   justify-content: center;
   align-items: center;
+  padding: 100px 0;
 
   &__container {
     display: flex;
@@ -393,11 +393,11 @@
 
 
 .offers {
-  height: 721px;
   background-color: var(--background-color);
   display: flex;
   justify-content: center;
   align-items: center;
+  padding: 80px 0 100px 0;
 
 
   &__container {
@@ -419,6 +419,7 @@
           display: block;
           color: var(--secondary-color);
           margin-bottom: 8px;
+          line-height: 20px;
         }
       }
 
@@ -494,5 +495,229 @@
       }
     }
   }
+}
+
+.destinations {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 80px 0 100px 0;
+
+  &__container {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 50px;
+
+    &-title {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+
+      .super-title {
+        display: block;
+        color: var(--secondary-color);
+        text-align: center;
+      }
+
+      .subtitle {
+        color: var(--primary-color);
+        text-align: center;
+      }
+    }
+
+    .destinations-list {
+      display: flex;
+      gap: 20px;
+      color: var(--white-color);
+
+      .destination {
+        width: 380px;
+        height: 500px;
+        border-radius: 32px;
+        position: relative;
+
+        &__rating {
+          position: absolute;
+          right: 0;
+          top: 50px;
+          width: 62px;
+          height: 32px;
+          background-color: rgba(253, 253, 253, 0.4);
+          backdrop-filter: blur(4px);
+          display: flex;
+          justify-content: center;
+          align-items: center;
+          gap: 4px;
+          border-top-left-radius: 4px;
+          border-bottom-left-radius: 4px;
+        }
+
+        &__info {
+          display: flex;
+          align-items: center;
+          position: absolute;
+          bottom: 0;
+          background-color: rgba(255, 255, 255, 0.2);
+          backdrop-filter: blur(4px);
+          border-bottom-left-radius: 32px;
+          border-bottom-right-radius: 32px;
+          width: 100%;
+          padding: 25px 32px;
+          justify-content: space-between;
+
+          &-name {
+            display: flex;
+            flex-direction: column;
+          }
+
+          &-price {
+            width: 86px;
+            height: 40px;
+            background-color: rgba(255, 255, 255, 0.3);
+            backdrop-filter: blur(4px);
+            line-height: 24px;
+            font-size: 20px;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 4px;
+          }
+        }
+      }
+    }
+  }
+}
+
+.journeys {
+  background-color: var(--background-color);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 80px 0 80px 0;
+
+  &__container {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 50px;
+
+    &-title {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+
+      .super-title {
+        display: block;
+        color: var(--secondary-color);
+        text-align: center;
+      }
+
+      .subtitle {
+        color: var(--primary-color);
+        text-align: center;
+      }
+    }
+
+    .journeys-list {
+      display: flex;
+      flex-wrap: wrap;
+      column-gap: 20px;
+      row-gap: 24px;
+
+      .journey {
+        width: 580px;
+        height: 312px;
+        padding: 16px;
+        display: flex;
+        align-items: center;
+        gap: 24px;
+        background-color: var(--white-color);
+        border-radius: 16px;
+
+        img {
+          border-radius: 6px;
+        }
+
+        &__info {
+          display: flex;
+          flex-direction: column;
+          justify-content: space-between;
+          gap: 24px;
+          padding: 16px 0;
+          width: 294px;
+          height: 280px;
+
+          &-title {
+            color: var(--primary-color);
+            line-height: 32px;
+          }
+
+          &-title:hover {
+            text-decoration: underline;
+            cursor: pointer;
+          }
+
+          &-description {
+            height: 116px;
+          }
+
+          &-link {
+            display: flex;
+            justify-content: space-between;
+            color: var(--secondary-color);
+            width: 100%;
+
+            a {
+              cursor: pointer;
+            }
+          }
+        }
+      }
+    }
+  }
+}
+
+.message {
+  width: 350px;
+  height: 70px;
+  background-color: #0F172AD9;
+  color: var(--white-color);
+  display: flex;
+  align-items: center;
+  border: 4px solid var(--primary-color);
+  border-radius: 10px;
+  padding: 15px;
+  gap: 15px;
+  position: relative;
+  animation: messageSlideIn 0.28s ease-out both;
+
+  @keyframes messageSlideIn {
+    from {
+      opacity: 0;
+      transform: translateX(32px);
+    }
+    to {
+      opacity: 1;
+      transform: translateX(0);
+    }
+  }
+
+
+  &__close {
+    position: absolute;
+    top: 7px;
+    right: 7px;
+    cursor: pointer;
+  }
+}
+
+.messages-container {
+  position: fixed;
+  top: 40px;
+  right: 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
 }
 
