@@ -1,0 +1,208 @@
+
+.footer {
+  background-color: var(--button-color);
+  height: 587px;
+  position: relative;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+
+  .footer__container {
+    position: relative;
+    height: 100%;
+    display: flex;
+
+    &-newsletters {
+      display: flex;
+      gap: 64px;
+      padding: 40px 100px;
+      background-color: var(--white-color);
+      position: absolute;
+      top: -98px;
+      width: 100%;
+      box-shadow: rgba(24, 18, 30, 0.12) 0 4px 12px;
+
+      .newsletters__title {
+        display: flex;
+        flex-direction: column;
+        gap: 8px;
+        width: 380px;
+
+        .super-title {
+          color: var(--secondary-color);
+        }
+
+        .subtitle {
+          color: var(--primary-color);
+          font-size: 26px;
+        }
+      }
+      .newsletters__content {
+        display: flex;
+        flex-direction: column;
+        gap: 8px;
+
+        p {
+          .underline {
+            text-decoration: underline;
+            cursor: pointer;
+          }
+        }
+
+        .newsletters__content-form {
+          display: flex;
+          gap: 16px;
+
+          input {
+            width: 280px;
+            height: 44px;
+            border: none;
+            border-radius: 4px;
+            background-color: #F3F5F4;
+          }
+
+          button {
+            width: max-content;
+            height: 44px;
+          }
+        }
+      }
+    }
+
+    &-info {
+      margin-top: 178px;
+      color: var(--white-color);
+
+      .info__title {
+        font-size: 20px;
+        line-height: 24px;
+        margin-bottom: 17px;
+      }
+
+      .info__content {
+        margin-bottom: 80px;
+        width: 440px;
+      }
+
+      .info__contacts {
+        display: flex;
+        align-items: center;
+        gap: 24px;
+        margin-bottom: 32px;
+
+        a {
+          text-decoration: underline;
+          color: var(--white-color);
+        }
+      }
+
+      .info__socials {
+        display: flex;
+        gap: 20px;
+      }
+    }
+
+    &-services {
+      margin-top: 178px;
+      color: var(--white-color);
+      margin-left: 60px;
+
+
+      .services__title {
+        margin-bottom: 20px;
+        font-size: 20px;
+        line-height: 24px;
+      }
+
+      .services__content {
+        display: flex;
+        flex-direction: column;
+        gap: 16px;
+
+        a {
+          display: inline-flex;
+          align-items: center;
+          gap: 10px;
+          color: var(--white-color);
+          text-decoration: none;
+
+          &:hover {
+            text-decoration: underline;
+          }
+
+          &::before {
+            content: '';
+            width: 6px;
+            height: 10px;
+            flex-shrink: 0;
+            background: url('/images/footer-images/chevron-icon.svg') center / contain no-repeat;
+          }
+        }
+      }
+    }
+
+    &-points {
+      margin-top: 178px;
+      color: var(--white-color);
+      margin-left: 170px;
+      width: 280px;
+
+
+      .points__title {
+        margin-bottom: 20px;
+        font-size: 20px;
+        line-height: 24px;
+      }
+
+      .points__content {
+        display: flex;
+        flex-direction: column;
+        gap: 16px;
+
+        a {
+          display: inline-flex;
+          align-items: flex-start;
+          gap: 10px;
+          color: var(--white-color);
+          text-decoration: none;
+
+          &:hover {
+            text-decoration: underline;
+          }
+
+          &::before {
+            content: '';
+            width: 6px;
+            height: 10px;
+            margin-top: 3.5px;
+            flex-shrink: 0;
+            background: url('/images/footer-images/chevron-icon.svg') center / contain no-repeat;
+          }
+        }
+      }
+    }
+  }
+
+  .privacy-policy {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background-color: #18121E;
+    height: 66px;
+    position: absolute;
+    bottom: 0;
+    width: 100%;
+
+    &__container {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      color: var(--white-color);
+
+      a {
+        text-decoration: underline;
+        color: var(--white-color);
+      }
+    }
+  }
+}
