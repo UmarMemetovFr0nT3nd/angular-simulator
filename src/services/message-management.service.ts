@@ -2,7 +2,9 @@ import { Injectable } from '@angular/core';
 import { IMessage } from '../interfaces/IMessage';
 import { MessageTypes } from '../enums/Message-type';
 
-@Injectable()
+@Injectable({
+  providedIn: 'root'
+})
 
 
 export class MessageManagementService {
@@ -15,7 +17,7 @@ export class MessageManagementService {
     return this._messages;
   }
 
-  addMessage(text: string, type: MessageTypes): void {
+  private addMessage(text: string, type: MessageTypes): void {
     const newMessage: IMessage = {
       id: this.nextId++,
       text,
@@ -32,5 +34,21 @@ export class MessageManagementService {
 
   closeMessage(id: number): void {
     this._messages = this._messages.filter(message => message.id !== id);
+  }
+
+  showWarn(text: string): void {
+    this.addMessage(text, MessageTypes.WARN)
+  }
+
+  showError(text: string): void {
+    this.addMessage(text, MessageTypes.ERROR)
+  } 
+
+  showSuccess(text: string): void {
+    this.addMessage(text, MessageTypes.SUCCESS)
+  }
+
+  showInfo(text: string): void {
+    this.addMessage(text, MessageTypes.INFO)
   }
 }

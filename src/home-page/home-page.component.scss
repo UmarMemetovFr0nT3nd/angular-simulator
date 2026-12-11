@@ -1,0 +1,593 @@
+
+@mixin form-input {
+  background-color: transparent;
+  border: 1px solid var(--white-color);
+  border-radius: 8px;
+  width: 270px;
+  height: 52px;
+  color: var(--white-color);
+  cursor: pointer;
+  padding: 0 16px;
+
+
+// Убираем стандартную стрелочку в браузерах
+  appearance: none;
+  -webkit-appearance: none;
+  -moz-appearance: none;
+
+  option {
+    color: var(--primary-color);
+  }
+}
+
+@mixin form-wrapper {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  position: relative;
+}
+
+
+// Кастомная стрелочка (общий класс для иконки)
+.select-arrow {
+  position: absolute;
+  right: 18px;
+  top: 22px; // Настраиваете высоту под ваш инпут (чтобы была по центру)
+  width: 10px;
+  height: 10px;
+  border-right: 1.5px solid var(--white-color);
+  border-bottom: 1.5px solid var(--white-color);
+  transform: translateY(-50%) rotate(45deg);
+  pointer-events: none; // Чтобы клик шел сквозь стрелочку прямо в select
+}
+
+
+.main-info{
+  display: flex;
+  justify-content: center;
+  width: 100%;
+  height: calc(100vh - 156px);
+
+  .banner {
+    background-image: url('/images/main-bg.png');
+    background-repeat: no-repeat;
+    background-size: cover;
+    width: 100%;
+    height: 100vh;
+    position: absolute;
+    top: 0;
+    left: 0;
+    z-index: -1;
+    
+  }
+
+  &__content {
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-end;
+    height: calc(100vh - 156px);
+
+
+    .main-info__title {
+      font-size: 50px;
+      line-height: 150%;
+      text-transform: uppercase;
+      color: var(--white-color);
+    }
+
+    .main-info__form {
+      background-color: rgba(255, 255, 255, 0.2);
+      padding: 40px 42px;
+      display: flex;
+      gap: 24px;
+      border-radius: 10px;
+      margin-top: 41px;
+      margin-bottom: 15px;
+
+
+      .form-location-wrapper{
+        @include form-wrapper;
+
+
+        .form-location {
+          @include form-input;
+        }
+      }
+
+      .form-date-wrapper {
+        @include form-wrapper;
+
+        .form-date {
+          @include form-input;
+          width: 236.67px;
+          height: 50.67px;
+
+
+
+          &::placeholder {
+            color: var(--white-color);
+            opacity: 1;
+          }
+
+          &::-webkit-datetime-edit {
+            color: transparent; // Прячем системный формат даты (дд.мм.гггг), пока ничего не выбрано
+          }
+          
+          &:focus::-webkit-datetime-edit,
+          &:not(:placeholder-shown)::-webkit-datetime-edit {
+            color: var(--white-color); // Показываем выбранную дату
+          }
+
+          // Фоллбек-плейсхолдер через псевдокласс или атрибут, если поле пустое
+          // (в современных браузерах type="date" не поддерживает стандартный placeholder, 
+          // поэтому дату часто стилизуют так:)
+          
+          // ПОЛНОСТЬЮ УБИРАЕМ стандартную браузерную иконку календаря:
+          &::-webkit-calendar-picker-indicator {
+            display: none;
+            -webkit-appearance: none;
+          }
+        }
+
+        // Наша кастомная иконка календаря (рисуем через SVG-маску, как иконку)
+        .calendar-icon {
+          position: absolute;
+          right: 18px;
+          top: 26px; // Настройте по вертикали под ваш инпут
+          transform: translateY(-50%);
+          width: 20px;
+          height: 20px;
+          background-color: var(--white-color);
+          pointer-events: auto; // Чтобы по ней можно было кликать
+          cursor: pointer;
+          
+          // Вставляем красивую SVG-иконку календаря
+          -webkit-mask: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="18" rx="2" ry="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>') no-repeat center / contain;
+          mask: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="18" rx="2" ry="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>') no-repeat center / contain;
+        }
+      }
+
+
+      .form-participants-wrapper{
+        @include form-wrapper;
+
+        .form-participants {
+          @include form-input;
+        }
+      }
+
+      .form-label {
+        margin-left: 8px;
+        color: var(--white-color);
+      }
+
+    }
+
+    .live-input__container {
+      width: 470px;
+      height: 52px;
+      margin-bottom: 15px;
+      background-color: rgba(255, 255, 255, 0.2);
+      border-radius: 8px;
+      position: relative;
+      display: flex;
+      align-items: center;
+
+      input {
+        height: 52px;
+        width: 270px;
+        border: 1px solid #E1E3E4;
+        border-radius: 8px;
+        background-color: transparent;
+        padding: 12px 22px 12px 14px;
+        color: var(--white-color);
+      }
+
+      input::placeholder {
+        color: var(--white-color)
+      }
+
+      .select-arrow {
+        top: 26px;
+        right: 215px;
+        transform: translateY(-50%) rotate(-45deg);
+      }
+
+      .live-input__text {
+        display: block;
+        color: var(--white-color); 
+        width: 200px;
+        text-align: center;
+        white-space: nowrap;
+        overflow-x: auto;
+        overflow-y: hidden;
+      }
+
+      .live-input__text::-webkit-scrollbar {
+        display: none;
+      }
+    }
+  }
+}
+
+.hike-info {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 100px 0;
+
+  &__container {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 120px;
+    height: 526px;
+
+    &-images {
+      position: relative;
+      width: 480px;
+      height: 526px;
+
+      .lodge-image {
+        position: absolute;
+        top: 126px;
+        left: 130px;
+        border-radius: 24px;
+      }
+    }
+
+    &-content {
+      width: 580px;
+
+      .hike-supertitle {
+        color: var(--secondary-color);
+      }
+
+      .hike-title {
+        line-height: 120%;
+        margin-top: 8px;
+        margin-bottom: 40px;
+      }
+
+      .hike-history {
+        line-height: 150%;
+        margin-bottom: 40px;
+      }
+    }
+  } 
+}
+
+
+.offers {
+  background-color: var(--background-color);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 80px 0 100px 0;
+
+
+  &__container {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 90px;
+
+    &-content {
+      display: flex;
+      flex-direction: column;
+      gap: 40px;
+      height: 591px;
+      width: 580px;
+
+      .offers__title {
+
+        &-subtitle {
+          display: block;
+          color: var(--secondary-color);
+          margin-bottom: 8px;
+          line-height: 20px;
+        }
+      }
+
+      .offers__description {
+        line-height: 150%;
+      }
+
+      .offers-list {
+        display: flex;
+        flex-direction: column;
+        gap: 40px;
+
+        .offer {
+          display: flex;
+          align-items: center;
+          gap: 16px;
+          transform: scale(1);
+          transition: transform 0.25s ease;
+
+          &:hover {
+            transform: translateY(-8px) scale(1.07);
+          }
+
+          
+          .offer__title {
+            margin-bottom: 4px;
+          }
+
+          .offer__description {
+            line-height: 20px;
+          }
+        }
+      }
+
+      .price-button {
+        width: 236px;
+      }
+    }
+
+    &-images {
+      width: 510px;
+      height: 510px;
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+
+      .small-cup-image{
+        width: 250;
+        height: 250;
+        border-top-right-radius: 50px;
+        border-bottom-left-radius: 50px;
+      }
+
+      .canyon-image {
+        width: 250;
+        height: 250;
+        border-top-left-radius: 50px;
+        border-bottom-right-radius: 50px;
+      }
+
+      .snowmobile-image {
+        width: 250;
+        height: 250;
+        border-top-left-radius: 50px;
+        border-bottom-right-radius: 50px;
+      }
+
+      .stream-image {
+        width: 250;
+        height: 250;
+        border-top-right-radius: 50px;
+        border-bottom-left-radius: 50px;
+      }
+    }
+  }
+}
+
+.destinations {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 80px 0 100px 0;
+
+  &__container {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 50px;
+
+    &-title {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+
+      .super-title {
+        display: block;
+        color: var(--secondary-color);
+        text-align: center;
+      }
+
+      .subtitle {
+        color: var(--primary-color);
+        text-align: center;
+      }
+    }
+
+    .destinations-list {
+      display: flex;
+      gap: 20px;
+      color: var(--white-color);
+
+      .destination {
+        width: 380px;
+        height: 500px;
+        border-radius: 32px;
+        position: relative;
+
+        &__rating {
+          position: absolute;
+          right: 0;
+          top: 50px;
+          width: 62px;
+          height: 32px;
+          background-color: rgba(253, 253, 253, 0.4);
+          backdrop-filter: blur(4px);
+          display: flex;
+          justify-content: center;
+          align-items: center;
+          gap: 4px;
+          border-top-left-radius: 4px;
+          border-bottom-left-radius: 4px;
+        }
+
+        &__info {
+          display: flex;
+          align-items: center;
+          position: absolute;
+          bottom: 0;
+          background-color: rgba(255, 255, 255, 0.2);
+          backdrop-filter: blur(4px);
+          border-bottom-left-radius: 32px;
+          border-bottom-right-radius: 32px;
+          width: 100%;
+          padding: 25px 32px;
+          justify-content: space-between;
+
+          &-name {
+            display: flex;
+            flex-direction: column;
+          }
+
+          &-price {
+            width: 86px;
+            height: 40px;
+            background-color: rgba(255, 255, 255, 0.3);
+            backdrop-filter: blur(4px);
+            line-height: 24px;
+            font-size: 20px;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 4px;
+          }
+        }
+      }
+    }
+  }
+}
+
+.journeys {
+  background-color: var(--background-color);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 80px 0 80px 0;
+
+  &__container {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 50px;
+
+    &-title {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+
+      .super-title {
+        display: block;
+        color: var(--secondary-color);
+        text-align: center;
+      }
+
+      .subtitle {
+        color: var(--primary-color);
+        text-align: center;
+      }
+    }
+
+    .journeys-list {
+      display: flex;
+      flex-wrap: wrap;
+      column-gap: 20px;
+      row-gap: 24px;
+
+      .journey {
+        width: 580px;
+        height: 312px;
+        padding: 16px;
+        display: flex;
+        align-items: center;
+        gap: 24px;
+        background-color: var(--white-color);
+        border-radius: 16px;
+
+        img {
+          border-radius: 6px;
+        }
+
+        &__info {
+          display: flex;
+          flex-direction: column;
+          justify-content: space-between;
+          gap: 24px;
+          padding: 16px 0;
+          width: 294px;
+          height: 280px;
+
+          &-title {
+            color: var(--primary-color);
+            line-height: 32px;
+          }
+
+          &-title:hover {
+            text-decoration: underline;
+            cursor: pointer;
+          }
+
+          &-description {
+            height: 116px;
+          }
+
+          &-link {
+            display: flex;
+            justify-content: space-between;
+            color: var(--secondary-color);
+            width: 100%;
+
+            a {
+              cursor: pointer;
+            }
+          }
+        }
+      }
+    }
+  }
+}
+
+
+.photo-report {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 80px 0 198px 0;
+
+  &__container {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 50px;
+
+    &-title {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+
+      .super-title {
+        display: block;
+        color: var(--secondary-color);
+        text-align: center;
+      }
+
+      .subtitle {
+        color: var(--primary-color);
+        text-align: center;
+      }
+    }
+
+    .photo-report__gallery {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 20px;
+
+      img {
+        cursor: pointer;
+        transition: transform 0.45s ease;
+
+
+        &:hover {
+          transform: scale(1.05);
+        }
+      }
+    }
+  }
+}

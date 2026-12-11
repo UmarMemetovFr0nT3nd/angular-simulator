@@ -1,0 +1,180 @@
+<section class="main-info">
+  <div class="banner"></div>
+  <div class="container main-info__content"> 
+    <h1 class="main-info__title regular">
+      {{ companySloganPart1 }}<br/>
+      {{ companySloganPart2 }}
+    </h1>
+    <div class="main-info__form">
+      <div class="form-location-wrapper">
+        <select class="form-location fs-16 bold" id="form-location" [(ngModel)]="locationInput">
+          <option value="" disabled selected hidden>Локация для тура</option>
+          <option value="Алтай">Алтай</option>
+          <option value="Кавказ">Кавказ</option>
+          <option value="Камчатка">Камчатка</option>
+        </select>
+        <span class="select-arrow"></span>
+        <label for="form-location" class="form-label fs-14 regular">выберите из списка</label>
+      </div>
+      <div class="form-date-wrapper">
+        <input 
+          class="form-date fs-16 bold" 
+          id="form-date" 
+          type="text" 
+          placeholder="Дата похода"
+          #dateInput
+          onfocus="this.type='date'; this.showPicker?.();" 
+          onblur="if(!this.value)this.type='text'"
+          [(ngModel)]="dateInputForm"
+        />
+        <span class="calendar-icon" (click)="dateInput.showPicker()"></span>
+        <label for="form-date" class="form-label fs-14 regular">укажите дату</label>
+      </div>
+      <div class="form-participants-wrapper">
+        <select class="form-participants fs-16 bold" id="form-participants" [(ngModel)]="participantsInput">
+          <option value="" disabled selected hidden>Количество участников</option>
+          <option value="1 участник">1 участник</option>
+          <option value="2 участника">2 участника</option>
+          <option value="3 участника">3+ участника</option>
+        </select>
+        <span class="select-arrow"></span>
+        <label for="form-participants" class="form-label fs-14 regular">выберите из списка</label>
+      </div>
+      <button class="form-button" [disabled]="!locationInput || !dateInputForm || !participantsInput">Найти программу</button>
+    </div>
+    <div class="live-input__container">
+      <input type="text" placeholder="Живой инпут" class="fs-16 bold" id="live-input" [(ngModel)]="liveInput">
+      <span class="select-arrow"></span>
+      <span class="live-input__text">{{ liveInput }}</span>
+  </div>
+  </div>
+</section>
+
+<section class="hike-info">
+
+  <div class="container hike-info__container">
+    <div class="hike-info__container-images">
+      <img src="/images/hike-info-images/mountain.jpg" alt="Горный пейзаж"/>
+      <img src="/images/hike-info-images/lodge.jpg" alt="Уютная хижина" class="lodge-image"/>
+    </div>
+    <div class="hike-info__container-content">
+      <span class="regular fs-24 hike-supertitle">о нашем походе</span>
+      <h2 class="extra-bold hike-title fs-32 pcolor">Исследуйте все горные массивы мира вместе с нами</h2>
+      <p class="regular fs-18 hike-history pcolor">Его корни уходят в один фрагмент классической латыни 45 года н.э., то есть более двух тысячелетий назад. Ричард МакКлинток, профессор латыни из колледжа Hampden-Sydney, штат Вирджиния, взял одно из самых странных слов в Lorem Ipsum, "consectetur"и занялся его поисками в классической латинской литературе.</p>
+      <button (click)="messageService.showWarn('Программа недоступна')">Программа тура</button>
+    </div>
+  </div>
+
+</section>
+
+<section class="offers">
+
+  <div class="container offers__container">
+    <div class="offers__container-content">
+      <div class="offers__title">
+        <span class="fs-24 regular offers__title-subtitle">наше предложение</span>
+        <h2 class="fs-32 extra-bold pcolor lh-120">Лучшие программы для тебя</h2>
+      </div>
+      <p class="pcolor regular fs-18 offers__description">Его корни уходят в один фрагмент классической латыни 45 года н.э., то есть более двух тысячелетий назад. Ричард МакКлинток, профессор латыни из колледжа.</p>
+      <div class="offers-list">
+        @for (offer of offers; track offer.id) {
+          <div class="offer">
+            <img src="{{ offer.icon }}" alt="{{ offer.title }}" width="50px" height="50px"/>
+            <div class="offer__content-container">
+              <h3 class="bold fs-18 pcolor offer__title lh-20px">{{ offer.title }}</h3>
+              <p class="regular fs-14 pcolor offer__description">{{ offer.description }}</p>
+            </div>
+          </div>
+        }
+      </div>
+      <button class="price-button" (click)="messageService.showInfo('Стоимость отправлена на почту')">Стоимость программ</button>
+    </div>
+    <div class="offers__container-images">
+      <img src="/images/offers-images/small-cup.jpg" alt="Чай у озера" class="small-cup-image"/>
+      <img src="/images/offers-images/canyon.jpg" alt="Каньон" class="canyon-image"/>
+      <img src="/images/offers-images/snowmobile.jpg" alt="Снегоход в горах" class="snowmobile-image"/>
+      <img src="/images/offers-images/stream.jpg" alt="Ручей в горах" class="stream-image"/>
+    </div>
+  </div>
+
+</section>
+
+<section class="destinations">
+
+  <div class="container destinations__container">
+    <div class="destinations__container-title">
+      <span class="fs-24 regular lh-20px super-title">по версии отдыхающих</span>
+      <h2 class="fs-32 extra-bold ls-120 subtitle">Популярные направления</h2>
+    </div>
+    <div class="destinations-list">
+      @for (destination of destinations; track destination.id) {
+        <div class="destination"
+        [style.background-image]="'url(' + destination.background + ')'"
+        >
+          <div class="destination__rating">
+            <img src="/images/destinations-images/rating-star.svg" alt="rating-star"/>
+            <span class="bold fs-14 lh-18px pcolor">{{ destination.rating }}</span>
+          </div>
+          <div class="destination__info">
+            <div class="destination__info-name">
+              <h3 class="bold fs-24 lh-120">{{ destination.name }}</h3>
+              <span class="regular fs-14 lh-18px">{{ destination.type }}</span>
+            </div>
+            <span class="destination__info-price bold">{{ destination.price }}</span>
+          </div>
+        </div>
+      }
+    </div>
+    <button (click)="messageService.showSuccess('Направления получены')">Рейтинг направлений</button>
+
+  </div>
+
+
+</section>
+
+<section class="journeys">
+
+  <div class="container journeys__container">
+    <div class="journeys__container-title">
+      <span class="fs-24 regular lh-20px super-title">делимся впечатлениями</span>
+      <h2 class="fs-32 extra-bold ls-120 subtitle">Блог о путешествиях</h2>
+    </div>
+    <div class="journeys-list">
+      @for (journey of journeys; track journey.id) {
+        <div class="journey">
+          <img src="{{ journey.image }}" alt="{{ journey.title }}"/>
+          <div class="journey__info">
+            <h3 class="journey__info-title bold fs-24">{{ journey.title }}</h3>
+            <p class="journey__info-description regular fs-14 lh-20px">{{ journey.description }}</p>
+            <div class="journey__info-link">
+              <span class="bold fs-14 lh-20px">{{ journey.date }}</span>
+              <a class="bold fs-14 lh-20px pcolor">читать статью</a>
+            </div>
+          </div>
+        </div>
+      }
+    </div>
+    <button (click)="messageService.showError('Материалы не доступны')">Другие материалы</button>
+  </div>
+
+</section>
+
+<section class="photo-report">
+  <div class="container photo-report__container">
+    <div class="photo-report__container-title">
+      <span class="fs-24 regular lh-20px super-title">фото-отчет</span>
+      <h2 class="fs-32 extra-bold ls-120 subtitle">Делимся впечатлениями</h2>
+    </div>
+    <div class="photo-report__gallery">
+      @for (photo of photos; track photo.id) {
+        <img src="{{ photo.image }}" alt="{{ photo.name }}" class="photo-report__gallery-image"/>
+      }
+    </div>
+    <button (click)="messageService.showError('Наш pinterest не доступен')">Наш pinterest</button>
+  </div>
+</section>
+
+
+
+
+
