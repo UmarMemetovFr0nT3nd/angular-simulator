@@ -1,0 +1,18 @@
+<ng-template #messageTpl let-msg>
+  <div class="message">
+    <img src="/images/message.svg" alt="message-icon">
+    <div class="message__content">
+      <h3 class="bold fs-16 lh-20px">{{ msg.type }}</h3>
+      <span class="regular fs-14 lh-20px">{{ msg.text }}</span>
+    </div>
+    <img class="message__close" src="/images/close-icon.svg" alt="close-icon" (click)="messageService.closeMessage(msg.id)">
+  </div>
+</ng-template>
+
+@if (messages.length > 0) {
+  <div class="messages-container">
+    @for (message of messages; track message.id) {
+      <ng-container [ngTemplateOutlet]="messageTpl" [ngTemplateOutletContext]="{ $implicit: message }"></ng-container>
+    }
+  </div>
+}

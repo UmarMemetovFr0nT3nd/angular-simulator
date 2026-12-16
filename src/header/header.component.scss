@@ -1,0 +1,102 @@
+@mixin positionDateClicker {
+  position: absolute;
+  right: 0;
+  bottom: -61px;
+  display: flex;
+  align-items: center;
+  gap: 50px;
+  width: max-content;
+  height: 44px;
+}
+
+.header {
+  color: var(--white-color);
+
+
+
+  .main-header {
+    height: 156px;
+    background-color: rgba(24, 18, 30, 0.5);
+    display: flex;
+    justify-content: center;
+    align-items: flex-start;
+
+    &__content {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-top: 18px;
+      position: relative;
+      
+      .header__logo {
+        display: block;
+      }
+
+      .header__list {
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        gap: 20px;
+        list-style: none;
+
+        .header__link {
+          text-decoration: none;
+          color: var(--white-color);
+          cursor: pointer;
+        }
+
+        .active-link {
+          text-decoration: underline;
+          color: var(--secondary-color);
+        }
+      }
+
+      .header__button {
+        display: block;
+        background-color: var(--white-color);
+        height: 44px;
+        width: 158px;
+        border-radius: 4px;
+        padding: 12px 0;
+        border: none;
+        color: var(--primary-color);
+      }
+
+      .dateClicker {
+        @include positionDateClicker;
+      }
+
+      .clickerDate {
+        @include positionDateClicker;
+
+        .clicker {
+          background-color: rgba(0, 0, 0, 0.25);
+          color: var(--white-color);
+          width: 158px;
+          height: 50px;
+          display: flex;
+          align-items: center;
+          justify-content: space-around;
+
+          span {
+            display: block;
+          }
+
+          button {
+            background-color: transparent;
+            border: none;
+            border-radius: 4px;
+            width: 12px;
+            height: 24px;
+            padding: 0;
+          }
+
+          button:disabled {
+            color: grey;
+          } 
+          
+        }
+      }
+    }
+  }
+}

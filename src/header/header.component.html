@@ -1,0 +1,38 @@
+<header class="header">
+  <div class="main-header">
+    <div class="container main-header__content">
+      <img class="header__logo" src="/images/logo-icon.svg" alt="Logo" class="logo" />
+
+      <ul class="header__list semi-bold fs-18">
+        @for (link of links; track link.id) {
+          <li class="header__list-item">
+            @if (link.link !== undefined) {
+              <a routerLink="{{ link.link }}" routerLinkActive="active-link" [routerLinkActiveOptions]="{ exact: true }" class="header__link">{{ link.text }}</a>
+            } @else {
+              <a class="header__link">{{ link.text }}</a>
+            }
+          </li>
+        }
+      </ul>
+
+      <button class="header__button semi-bold fs-16" (click)="messageService.showInfo('Вы записаны на консультацию!')">Консультация</button>
+
+      @if (isBlockVisible) {
+        <div class="clickerDate">
+          <div class="clicker semi-bold fs-16">
+            <button (click)="increment()">+</button>
+            <span>{{ clickCount }}</span>
+            <button (click)="decrement()" [disabled]="clickCount === 0">-</button>
+          </div>
+          <button class="header__button semi-bold fs-16" (click)="toggleBlock()">Показать дату</button>
+        </div>
+      } @else {
+        <div class="dateClicker">
+          <span class="semi-bold fs-18">{{ nowDate }}</span>
+          <button class="header__button semi-bold fs-16" (click)="toggleBlock()">Показать кликер</button>
+        </div>
+      }
+
+    </div>
+  </div>
+</header>
