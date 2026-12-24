@@ -1,10 +1,139 @@
 .users__container {
   width: 100%;
-  height: 100vh;
+  min-height: 100vh;
   display: flex;
   align-items: center;
   justify-content: center;
-  text-transform: uppercase;
   flex-direction: column;
-  gap: 10px;
+  gap: 80px;
+  background-color: #F3F5F4;
+  padding: 80px 80px 120px 80px;
+
+  .title {
+    line-height: 30px;
+    font-size: 48px;
+    color: #1D3939;
+  }
+
+  .card__container {
+    width: 1460px;
+    min-height: 1310px;
+    display: flex;
+    flex-wrap: wrap;
+    column-gap: 70px;
+    row-gap: 50px;
+
+    .card {
+      padding: 40px 30px;
+      background-color: var(--white-color);
+      width: 440px;
+      border-top: 4px solid var(--orange-color);
+      border-radius: 4px;
+      display: flex;
+      flex-direction: column;
+      gap: 45px;
+
+      &__title {
+        display: flex;
+        flex-direction: column;
+        gap: 3px;
+
+        .super-title {
+          font-size: 26px;
+          line-height: 30px;
+        }
+
+        .subtitle {
+          font-size: 15px;
+          line-height: 17px;
+          color: var(--orange-color);
+        }
+      }
+      &__content {
+        display: flex;
+        flex-direction: column;
+        gap: 25px;
+
+        .specialization-item {
+          display: flex;
+          justify-content: space-between;
+          color: #667C7C;
+          line-height: 20px;
+        }
+
+        .text-block {
+          display: flex;
+          flex-direction: column;
+          gap: 12px;
+
+          &__title {
+            font-size: 12px;
+            line-height: 14px;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            text-transform: uppercase;
+
+
+            &::after {
+              content: '';
+              flex: 1;
+              height: 1px;
+              background-color: #E2E8F0;
+            }
+          }
+
+          &__content {
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+            color: #667C7C;
+
+            .coordinates {
+
+              &__container {
+                display: flex;
+                gap: 4px;
+
+                &-item {
+                  background-color: #F4F7F5;
+                  border: 1px solid #E2E8F0;
+                  border-radius: 3px;
+                  padding: 0.5px 6px;
+                }
+              }
+            }
+
+            &-item {
+              display: flex;
+              justify-content: space-between;
+              color: #667C7C;
+              line-height: 20px;
+
+              .mission {
+                font-style: italic;
+                text-align: right;  // вторая строка прижмётся вправо, как в макете
+                max-width: 200px;   // примерная ширина, чтобы длинный текст переносился
+              }
+            }
+          }
+        }
+      }
+    }
+    .notification {
+      width: 558px;
+      height: 105px;
+      background-color: #B15757;
+      border-radius: 20px;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+
+      &-text {
+        color: var(--white-color);
+        font-size: 26px;
+        line-height: 30px;
+      }
+    }
+  }
 }

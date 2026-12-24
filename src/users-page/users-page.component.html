@@ -1,4 +1,81 @@
 <div class="users__container">
-  <p>users-page works!</p> 
-  <button (click)="messageService.showSuccess('Список пользователей получен')">Получить список пользователей</button>
+  <h1 class="title extra-bold">Список Пользователей</h1>
+  <div class="card__container">
+    @for (user of users$ | async; track user.id) {
+      <div class="card">
+        <div class="card__title">
+          <h2  class="extra-bold super-title tcolor">{{ user.name }}</h2>
+          <span class="bold subtitle">{{ user.username }}</span>
+        </div>
+        <div class="card__content">
+          <div class="text-block">
+            <h3 class="text-block__title tcolor">контакты</h3>
+            <div class="text-block__content">
+              <div class="text-block__content-item fs-14">
+                <span class="regular">Эл.почта:</span>
+                <span class="bold ocolor">{{ user.email }}</span>
+              </div>
+              <div class="text-block__content-item fs-14">
+                <span class="regular">Телефон:</span>
+                <span class="bold tcolor">{{ user.phone }}</span>
+              </div>
+              <div class="text-block__content-item fs-14">
+                <span class="regular">Веб-сайт:</span>
+                <span class="bold ocolor">{{ user.website }}</span>
+              </div>
+            </div>
+          </div>
+          <div class="text-block">
+            <h3 class="text-block__title tcolor">Адрес Проживания</h3>
+            <div class="text-block__content">
+              <div class="text-block__content-item fs-14">
+                <span class="regular">Город:</span>
+                <span class="bold tcolor">{{ user.address.city }}</span>
+              </div>
+              <div class="text-block__content-item fs-14">
+                <span class="regular">Улица:</span>
+                <span class="bold tcolor">{{ user.address.street }}</span>
+              </div>
+              <div class="text-block__content-item fs-14">
+                <span class="regular">Офис:</span>
+                <span class="bold tcolor">{{ user.address.suite }}</span>
+              </div>
+              <div class="text-block__content-item fs-14">
+                <span class="regular">Индекс:</span>
+                <span class="bold tcolor">{{ user.address.zipcode }}</span>
+              </div>
+              <div class="text-block__content-item coordinates fs-14">
+                <span class="regular">Координаты:</span>
+                <div class="coordinates__container">
+                  <span class="bold tcolor coordinates__container-item">{{ user.address.geo.lat }}</span>
+                  <span class="bold tcolor coordinates__container-item">{{ user.address.geo.lng }}</span>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="text-block">
+            <h3 class="text-block__title tcolor">Место работы</h3>
+            <div class="text-block__content">
+              <div class="text-block__content-item fs-14">
+                <span class="regular">Компания:</span>
+                <span class="bold tcolor">{{ user.company.name }}</span>
+              </div>
+              <div class="text-block__content-item fs-14">
+                <span class="regular">Миссия:</span>
+                <span class="bold mission">«{{ user.company.catchPhrase }}»</span>
+              </div>
+            </div>
+          </div>
+          <div class="specialization-item fs-14">
+            <span class="regular">Специализация:</span>
+            <span class="bold tcolor">{{ user.company.bs }}</span>
+          </div>
+        </div>
+      </div>
+    } @empty {
+      <div class="notification">
+        <p class="notification-text extra-bold">Нет пользователей для отображения</p>
+      </div>
+    }
+  </div>
 </div>

@@ -9,7 +9,7 @@ import { MessageManagementService } from '../services/message-management.service
   styleUrl: './footer.component.scss',
 })
 export class FooterComponent {
-  messageService: MessageManagementService = inject(MessageManagementService);
+  readonly messageService: MessageManagementService = inject(MessageManagementService);
   companyName: string = 'РумТибет';
   emailInput: string = '';
 }

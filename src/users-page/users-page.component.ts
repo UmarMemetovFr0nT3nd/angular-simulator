@@ -1,12 +1,23 @@
 import { Component, inject } from '@angular/core';
-import { MessageManagementService } from '../services/message-management.service';
+import { Observable } from 'rxjs';
+import { IUser } from '../interfaces/IUser';
+import { AsyncPipe } from '@angular/common';
+import { UsersService } from '../services/users.service';
+import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 
 @Component({
   selector: 'app-users-page',
-  imports: [],
+  imports: [AsyncPipe],
   templateUrl: './users-page.component.html',
   styleUrl: './users-page.component.scss',
 })
 export class UsersPageComponent {
-  messageService: MessageManagementService = inject(MessageManagementService);
+  private readonly usersService: UsersService = inject(UsersService);
+  readonly users$: Observable<IUser[]> = this.usersService.getUsers();
+
+  constructor() {
+    this.usersService.loadUsers()
+      .pipe(takeUntilDestroyed())
+      .subscribe();
+  }
 }

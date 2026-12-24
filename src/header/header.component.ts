@@ -10,7 +10,7 @@ import { RouterLink, RouterLinkActive } from '@angular/router';
   styleUrl: './header.component.scss',
 })
 export class HeaderComponent {
-  messageService: MessageManagementService = inject(MessageManagementService);
+  readonly messageService: MessageManagementService = inject(MessageManagementService);
   isBlockVisible: boolean = false;
   clickCount: number = 0;
   nowDate: string = new Date().toLocaleString('ru-RU').replace(',', '');
