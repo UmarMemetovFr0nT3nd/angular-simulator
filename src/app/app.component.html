@@ -1,17 +1,9 @@
-@if (isLoading) {
-  <div class="loading-page">
-    <div class="loading-container">
-      <img src="/images/loading.svg" alt="loading" class="loading-icon">
-      <p class="fs-32 extra-bold">Данные загружаются</p>
-    </div>
-  </div>
-} @else {
+<app-loader></app-loader>
 
-  <app-header></app-header>
+<app-header></app-header>
 
-  <router-outlet></router-outlet>
+<router-outlet></router-outlet>
 
-  <app-footer></app-footer>
+<app-footer></app-footer>
 
-  <app-message></app-message>
-}
+<app-message></app-message>

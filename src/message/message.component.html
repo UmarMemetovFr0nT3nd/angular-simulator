@@ -9,10 +9,12 @@
   </div>
 </ng-template>
 
-@if (messages.length > 0) {
-  <div class="messages-container">
-    @for (message of messages; track message.id) {
-      <ng-container [ngTemplateOutlet]="messageTpl" [ngTemplateOutletContext]="{ $implicit: message }"></ng-container>
-    }
-  </div>
+@if (messages$ | async; as messages) {
+  @if (messages.length > 0) {
+    <div class="messages-container">
+      @for (message of messages; track message.id) {
+        <ng-container [ngTemplateOutlet]="messageTpl" [ngTemplateOutletContext]="{ $implicit: message }"></ng-container>
+      }
+    </div>
+  }
 }

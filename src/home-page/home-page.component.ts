@@ -14,7 +14,7 @@ import { MessageManagementService } from '../services/message-management.service
   providers: [],
 })
 export class HomePageComponent {
-  messageService: MessageManagementService = inject(MessageManagementService);
+  readonly messageService: MessageManagementService = inject(MessageManagementService);
 
   companySloganPart1: string = 'насладись прогулкой в горах';
   companySloganPart2: string = 'с командой единомышленников';

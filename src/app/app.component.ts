@@ -7,32 +7,32 @@ import { FooterComponent } from '../footer/footer.component'
 import { HeaderComponent } from '../header/header.component';
 import { RouterOutlet } from '@angular/router';
 import { MessageComponent } from '../message/message.component'
+import { LoaderComponent } from '../loader/loader.component';
+import { LoaderService } from '../services/loader.service'
 
 @Component({
   selector: 'app-root',
-  imports: [FooterComponent, HeaderComponent, RouterOutlet, MessageComponent],
+  imports: [FooterComponent, HeaderComponent, RouterOutlet, MessageComponent, LoaderComponent],
   templateUrl: './app.component.html',
   styleUrl: './app.component.scss',
   providers: [],
 })
 export class AppComponent {
   private readonly localStorageService: LocalStorageService = inject(LocalStorageService);
+  private readonly loaderService = inject(LoaderService);
 
-  isLoading: boolean = true;
- 
   constructor() {
     // console.log(this.checkColor(Colors.RED));
     this.showLastEntry();
     this.showQuanityOfEntries();
-    this.onInit();
-  }
-
-
-  onInit(): void {
+    this.loaderService.showLoader()
     setTimeout(() => {
-      this.isLoading = false;
-    }, 2000);
+      this.loaderService.hideLoader()
+    }, 2000)
   }
+
+
+
 
   private checkColor(color: Colors): boolean {
     if (color === Colors.RED || color === Colors.GREEN || color === Colors.BLUE) {

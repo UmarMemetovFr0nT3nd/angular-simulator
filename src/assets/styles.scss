@@ -18,6 +18,8 @@
   --secondary-color: #F2BE22;
   --button-color: #1A3E3E;
   --background-color: #F3F5F4;
+  --orange-color: #D4A373;
+  --users-text-color: #1D3939;
 }
 
 .fs-14 {
@@ -58,6 +60,14 @@
 
 .pcolor {
   color: var(--primary-color)
+}
+
+.ocolor {
+  color: var(--orange-color)
+}
+
+.tcolor {
+  color: var(--users-text-color)
 }
 
 .lh-120 {
